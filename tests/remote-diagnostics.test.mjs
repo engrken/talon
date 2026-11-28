@@ -22,7 +22,9 @@ test('remote capability cannot be spoofed as a string',()=>{
 test('remote command endpoints whitelist read-only h and d',()=>{
  const admin=readFileSync(new URL('../app/api/admin/commands/route.ts',import.meta.url),'utf8');
  const device=readFileSync(new URL('../app/api/device/commands/route.ts',import.meta.url),'utf8');
- assert.match(admin,/\['h','d'\]\.includes\(command\)/);
+ assert.match(admin,/const diagnostic=command==='h'\|\|command==='d';/);
+ assert.match(admin,/const calibration=command==='zc'\|\|command==='za'\|\|command==='zr';/);
+ assert.match(admin,/!diagnostic&&!calibration/);
  assert.match(device,/command IN \('h','d'\)/);
  assert.match(admin,/remote_diagnostics!==true/);
 });

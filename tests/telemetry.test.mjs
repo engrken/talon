@@ -1,10 +1,11 @@
 
-import test from 'node:test';import assert from 'node:assert/strict';
+import test from 'node:test';
+import assert from 'node:assert/strict';
 import {validateReading,validateHeartbeat,validISODate,validMonth} from '../lib/telemetry.mjs';
 const t={deviceId:'TALON-SOLAR-001',bootId:'aabbccddeeff1122',seq:1,volts:12.8,amps:3.2,watts:40.96,energyWh:30.1,status:'OK'};
 const health={firmware:'5.3.0',uptimeSeconds:150,freeHeapBytes:180000,wifiConnected:true,wifiRssiDbm:-55,lcdInitialized:true,sensorVerified:true,supplyPresent:true,fault:'OK',stationStatus:'OK',cloudLastResult:'NEVER'};
 const h={version:2,deviceId:t.deviceId,bootId:t.bootId,seq:t.seq,reading:{volts:t.volts,amps:t.amps,watts:t.watts,energyWh:t.energyWh,status:t.status},health};
-test('legacy accepted',()=>assert.deepEqual(validateReading(t),t));
+test('legacy accepted and explicitly labeled as unspecified quality',()=>assert.deepEqual(validateReading(t),{...t,quality:'LEGACY_UNSPECIFIED'}));
 test('reject invalid reading',()=>assert.equal(validateReading({...t,volts:-1}),null));
 test('heartbeat valid',()=>assert.equal(validateHeartbeat(h)?.reading?.watts,t.watts));
 test('no supply accepted without measurements',()=>assert.equal(validateHeartbeat({...h,reading:null,health:{...health,sensorVerified:false,supplyPresent:false,fault:'NO_SUPPLY',stationStatus:'NO_SUPPLY'}})?.reading,null));

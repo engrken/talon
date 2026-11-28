@@ -13,12 +13,12 @@ test('sticky admin navigation resolves to existing, distinct sections',()=>{
   assert.ok(admin.includes('href="#'+target+'"'),target);
   assert.ok([admin,remote,local,storage].some(x=>x.includes('id="'+target+'"')),target);
  }
- assert.match(css,/\.admin-sticky-nav\{position:sticky;top:0/);
+ assert.match(css,/\.admin-sticky-nav\s*\{\s*position:sticky;top:0/);
 });
 test('desktop remote command toolbar stays sticky within the diagnostics module',()=>{
  assert.match(remote,/id="remote-console" className="panel remote-console"/);
  assert.match(remote,/className="remote-console-sticky"/);
- assert.match(css,/\.remote-console-sticky\{position:sticky;top:70px/);
+ assert.match(css,/\.remote-console-sticky\s*\{\s*position:sticky;top:70px/);
 });
 test('mobile actions are real collapsible controls and do not duplicate command buttons',()=>{
  assert.match(remote,/aria-expanded=\{mobileActionsOpen\}/);

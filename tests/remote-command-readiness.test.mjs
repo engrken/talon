@@ -15,5 +15,7 @@ test('remote admin GET and POST both read the persisted remote capability', () =
 test('POST only queues diagnostics when device has reported remote support', () => {
   const post = source.slice(source.indexOf('export async function POST'));
   assert.match(post, /device\[0\]\.remote_diagnostics!==true/);
-  assert.match(post, /\['h','d'\]\.includes\(command\)/);
+  assert.match(post, /const diagnostic=command==='h'\|\|command==='d';/);
+  assert.match(post, /const calibration=command==='zc'\|\|command==='za'\|\|command==='zr';/);
+  assert.match(post, /!diagnostic&&!calibration/);
 });

@@ -1,1 +1,15 @@
-{"crons":[{"path":"/api/cron/daily-report","schedule":"15 0 * * *"}]}
+{
+  "crons": [
+    {
+      "path": "/api/cron/daily-report",
+      "schedule": "15 0 * * *"
+    }
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true,
+      "preview": true
+    }
+  }
+}
